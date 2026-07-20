@@ -1,0 +1,155 @@
+{
+  "entities": {
+    "Business": {
+      "title": "Business Profile",
+      "description": "Information about a rural micro enterprise",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Auth UID of the owner"
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "ownerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "mobileNumber": {
+          "type": "string",
+          "pattern": "^[0-9]{10}$"
+        },
+        "village": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "businessType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "yearsInBusiness": {
+          "type": "integer"
+        },
+        "numberOfEmployees": {
+          "type": "integer"
+        }
+      },
+      "required": ["userId", "businessName", "ownerName"]
+    },
+    "FinancialRecord": {
+      "title": "Financial Record",
+      "description": "Monthly income and expense statements for cash flow modeling",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Auth UID of the business owner"
+        },
+        "month": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$",
+          "description": "Month in YYYY-MM format"
+        },
+        "income": {
+          "type": "object",
+          "properties": {
+            "upi": { "type": "number" },
+            "cash": { "type": "number" },
+            "sales": { "type": "number" },
+            "subsidy": { "type": "number" }
+          }
+        },
+        "expenses": {
+          "type": "object",
+          "properties": {
+            "salary": { "type": "number" },
+            "electricity": { "type": "number" },
+            "rent": { "type": "number" },
+            "transport": { "type": "number" },
+            "inventory": { "type": "number" },
+            "emi": { "type": "number" },
+            "other": { "type": "number" }
+          }
+        },
+        "outstandingLoan": {
+          "type": "number"
+        },
+        "seasonalTrend": {
+          "type": "string",
+          "enum": ["low", "normal", "high"]
+        },
+        "weatherIndicator": {
+          "type": "string",
+          "enum": ["good", "average", "bad"]
+        },
+        "commodityPrice": {
+          "type": "string",
+          "enum": ["stable", "rising", "falling"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "month", "income", "expenses"]
+    },
+    "Prediction": {
+      "title": "Cash Flow Prediction",
+      "description": "Machine learning based future predictions and AI risk reports",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "predictedCashFlow": {
+          "type": "array"
+        },
+        "confidenceScore": {
+          "type": "number"
+        },
+        "riskScore": {
+          "type": "number"
+        },
+        "riskCategory": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "riskReasons": {
+          "type": "array"
+        },
+        "recommendations": {
+          "type": "array"
+        }
+      },
+      "required": ["userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "businesses/{businessId}": {
+      "schema": "Business",
+      "description": "Business profiles indexed by document ID"
+    },
+    "financialRecords/{recordId}": {
+      "schema": "FinancialRecord",
+      "description": "Historical cash, UPI, sales, and subsidy logs"
+    },
+    "predictions/{predictionId}": {
+      "schema": "Prediction",
+      "description": "Saved AI recommendations, risk analyses, and forecast records"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RuralCash AI",
+  "description": "AI-Driven Cash Flow Prediction & Risk Flagging System for Rural Micro Enterprises",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
